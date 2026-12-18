@@ -15,7 +15,7 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Unzip project
-        run: unzip -q "IOS6Launcher (1).zip"
+        run: unzip -q "$(ls novaOS_v*.zip | sort -V | tail -1)"
       - name: Accept licenses
         run: yes | sdkmanager --licenses > /dev/null || true
       - name: Build
