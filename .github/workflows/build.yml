@@ -15,7 +15,7 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Unzip project
-        run: unzip -q IOS6Launcher.zip
+        run: unzip -q "IOS6Launcher (1).zip"
       - name: Accept licenses
         run: yes | sdkmanager --licenses > /dev/null || true
       - name: Build
@@ -23,5 +23,5 @@ jobs:
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: ios6-launcher-apk
+          name: novaos-apk
           path: IOS6Launcher/app/build/outputs/apk/debug/app-debug.apk
